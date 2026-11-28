@@ -3,7 +3,7 @@
 __pycache__/
 *.pyc
 
-# Model weights and checkpoints (too large for GitHub)
+# Model weights and checkpoints (too large for Git, shared through Releases)
 *.pt
 *.pt.tmp
 

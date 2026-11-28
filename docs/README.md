@@ -48,8 +48,10 @@ Each dataset has its own licence. Check them before reusing the data or the weig
 
 ## Running it
 
-The weights (about 246 MB) are not in this repository. Put `chat_model.pt` in `chat/`, next to
-`tokenizer.json`.
+The weights (about 246 MB) are not stored in the repository. They are attached to the
+[v1.0 release](https://github.com/voidsyntax-dev/MicroLLM/releases/tag/v1.0). Download
+[`chat_model.pt`](https://github.com/voidsyntax-dev/MicroLLM/releases/download/v1.0/chat_model.pt)
+and put it in `chat/`, next to `tokenizer.json`. Then, with Python 3.11 installed:
 
     py -3.11 -m venv .venv
     .venv\Scripts\pip install -r docs\requirements.txt
