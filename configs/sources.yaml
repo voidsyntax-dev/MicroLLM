@@ -1,0 +1,42 @@
+# Pretraining data sources. Each is streamed from Hugging Face and tokenised into
+# data/<name>/shard_XXXX.bin (uint16). `tokens` = how many tokens `prep` collects.
+# `weight` = sampling probability at train time (can be changed WITHOUT re-prepping,
+# which makes data-mix ablations cheap). Dataset names/configs: verify on the Hub.
+sources:
+  - name: fineweb_edu
+    path: HuggingFaceTB/smollm-corpus
+    config: fineweb-edu-dedup
+    field: text
+    tokens: 3000000000
+    weight: 0.40
+  - name: cosmopedia
+    path: HuggingFaceTB/smollm-corpus
+    config: cosmopedia-v2
+    field: text
+    tokens: 1800000000
+    weight: 0.25
+  - name: wikipedia
+    path: wikimedia/wikipedia
+    config: 20231101.en
+    field: text
+    tokens: 500000000
+    weight: 0.08
+  - name: math
+    path: HuggingFaceTB/finemath
+    config: finemath-3plus
+    field: text
+    tokens: 600000000
+    weight: 0.09
+  # python-edu only ships blob ids (needs Software Heritage S3), so use raw cleaned Python instead.
+  - name: code
+    path: codeparrot/codeparrot-clean
+    config: null
+    field: content
+    tokens: 400000000
+    weight: 0.06
+  - name: web_extra
+    path: mlfoundations/dclm-baseline-1.0
+    config: null
+    field: text
+    tokens: 1000000000
+    weight: 0.12

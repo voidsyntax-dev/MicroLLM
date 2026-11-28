@@ -1,0 +1,9 @@
+torch
+tokenizers
+numpy
+datasets
+pyarrow
+huggingface_hub
+pyyaml
+tqdm
+zstandard   # needed to stream mlfoundations/dclm-baseline-1.0 (zstd shards)

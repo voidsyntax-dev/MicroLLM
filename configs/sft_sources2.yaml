@@ -1,0 +1,7 @@
+# Second SFT pass: unused chats only (run with training/sft_prep_more.py --used <first pass sft.npz>).
+# Targets: about 200M tokens multi-turn, 200M SmolTalk, 30M Orca-Math.
+max_len: 1024
+sources:
+  - {name: v4_multi, repo: nvidia/Nemotron-SFT-Instruction-Following-Chat-v4, files: data/multi_turn_instruction_following.jsonl, format: nemotron, max_examples: 325000, segments: 48}
+  - {name: smoltalk, repo: HuggingFaceTB/smoltalk, files: "data/all/train-*.parquet", format: messages, max_examples: 377000}
+  - {name: orca_math, repo: microsoft/orca-math-word-problems-200k, files: "data/train-*.parquet", format: qa, max_examples: 85000, segments: 4}

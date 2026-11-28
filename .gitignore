@@ -1,0 +1,30 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Model weights and checkpoints (too large for GitHub)
+*.pt
+*.pt.tmp
+
+# Training data and run outputs
+/data/
+/out/
+*.npz
+*.npy
+*.bin
+
+# Archives and logs
+*.zip
+*.log
+
+# Secrets
+.env
+
+# Editors and OS
+.vscode/
+.idea/
+.ipynb_checkpoints/
+Thumbs.db
+desktop.ini
+.DS_Store

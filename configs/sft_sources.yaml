@@ -1,0 +1,14 @@
+# Sequence-level distillation data: replies written by much larger LLMs.
+# Teachers of Nemotron v4: Kimi-K2.6, Gemma4-E4B-it, Qwen3.5-397B-A17B (license OpenMDW-1.1).
+# `format`: nemotron (v4 training marks, reasoning removed), messages = [{role,content}],
+#           sharegpt = conversations[{from,value}], qa = question/answer.
+# `files`: file or glob inside the Hub dataset `repo` (without `repo`: a local path or glob).
+# `max_examples`: examples taken from the source. `segments`: how many parallel pieces to read it in.
+# max_len is 1024 because v4 trains only the last reply of each chat: at 512 most long chats are lost.
+max_len: 1024
+sources:
+  - {name: v4_length, repo: nvidia/Nemotron-SFT-Instruction-Following-Chat-v4, files: data/instruction_following_for_response_length_control.jsonl, format: nemotron, max_examples: 300000, segments: 16}
+  - {name: v4_chat, repo: nvidia/Nemotron-SFT-Instruction-Following-Chat-v4, files: data/chat.jsonl, format: nemotron, max_examples: 120000, segments: 48}
+  - {name: v4_multi, repo: nvidia/Nemotron-SFT-Instruction-Following-Chat-v4, files: data/multi_turn_instruction_following.jsonl, format: nemotron, max_examples: 100000, segments: 48}
+  - {name: smoltalk, repo: HuggingFaceTB/smoltalk, files: "data/all/train-*.parquet", format: messages, max_examples: 220000}
+  - {name: orca_math, repo: microsoft/orca-math-word-problems-200k, files: "data/train-*.parquet", format: qa, max_examples: 100000, segments: 4}
